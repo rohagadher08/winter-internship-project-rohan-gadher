@@ -29,6 +29,11 @@ Empirical baselines (`data/real_world_benchmarks.json`) extracted via Pillow + P
 - `scripts/ingest_real_datasets.py` — Ingests real-world IAM, Devanagari & CEDAR/BHSig260 benchmark samples
 - `tests/` — Automated pytest verification suite
 
+GitHub Pages UI ( Verified ): https://rohagadher08.github.io/winter-internship-project-rohan-gadher/
+
+Streamlit Community Cloud App ( Updated & Live ): https://rohagadher08-winter-internship-project-rohan-gadher-app-jqsfy7.streamlit.app/
+
+
 ## Running Locally
 
 ### 1. Install Dependencies
