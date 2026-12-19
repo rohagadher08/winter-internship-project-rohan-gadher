@@ -1,5 +1,39 @@
 /* Shubh Lekhan — Interactive Bilingual AI Handwriting & Signature Web Application */
 
+const _apiParam = new URLSearchParams(window.location.search).get("api");
+if (_apiParam) localStorage.setItem("sl_api_base", _apiParam.replace(/\/+$/, ""));
+const API_BASE = localStorage.getItem("sl_api_base") || "";
+const apiUrl = (path) => `${API_BASE}${path}`;
+const assetUrl = (path) => (path.startsWith("/") ? `.${path}` : path);
+
+const STATIC_ML_FALLBACK = {
+  models: [
+    { model: "Random Forest", accuracy_pct: 95.0, macro_f1_pct: 94.83, role: "Default Production" },
+    { model: "Logistic Regression", accuracy_pct: 92.5, macro_f1_pct: 92.24, role: "Linear Baseline" },
+    { model: "Gradient Boosting", accuracy_pct: 92.08, macro_f1_pct: 91.98, role: "Ensemble Baseline" },
+  ],
+  feature_importance: [
+    { feature: "slant_angle_deg", importance: 0.172 },
+    { feature: "baseline_angle_deg", importance: 0.148 },
+    { feature: "loop_ratio", importance: 0.136 },
+    { feature: "pressure_index", importance: 0.125 },
+    { feature: "letter_size_mm", importance: 0.118 },
+    { feature: "word_spacing_mm", importance: 0.095 },
+    { feature: "t_bar_height_ratio", importance: 0.082 },
+    { feature: "left_margin_pct", importance: 0.068 },
+  ],
+  dataset_summary: {
+    total_records: 1200,
+    class_balance: {
+      "Extrovert & Expressive": 281,
+      "Analytical & Detail-Oriented": 273,
+      "Optimistic & Ambitious": 230,
+      "Cautious & High-Stress": 210,
+      "Creative & Intuitive": 206,
+    },
+  },
+};
+
 const TRANSLATIONS = {
   en: {
     nav_home: "Home",
@@ -470,7 +504,7 @@ async function downloadReportPDF(endpoint, payload, buttonEl, statusEl, prefix) 
     buttonEl.textContent = "Generating PDF...";
   }
   try {
-    const resp = await fetch(endpoint, {
+    const resp = await fetch(apiUrl(endpoint), {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(payload),
@@ -809,11 +843,14 @@ function showSampleSignatureReport() {
 }
 
 async function hydrateMLMetrics() {
+  let data = STATIC_ML_FALLBACK;
   try {
-    const resp = await fetch("/api/ml-metrics");
-    if (!resp.ok) return;
-    const data = await resp.json();
-
+    const resp = await fetch(apiUrl("/api/ml-metrics"));
+    if (resp.ok) data = await resp.json();
+  } catch (err) {
+    console.warn("Using static ML metrics fallback:", err);
+  }
+  try {
     const rf = data.models.find((m) => m.model === "Random Forest") || data.models[0];
     if (rf) {
       document.getElementById("hero-ml-acc").textContent = `${rf.accuracy_pct}%`;
@@ -922,7 +959,8 @@ function initScrollAnimationsAndNav() {
 
 async function hydrateRealWorldBenchmarks(hwCtrl, sigCtrl) {
   try {
-    const resp = await fetch("/api/real-benchmarks");
+    let resp = await fetch(apiUrl("/api/real-benchmarks"));
+    if (!resp.ok) resp = await fetch("./data/real_world_benchmarks.json");
     if (!resp.ok) return;
     const data = await resp.json();
 
@@ -964,7 +1002,7 @@ async function hydrateRealWorldBenchmarks(hwCtrl, sigCtrl) {
         .filter((s) => s.kind === "HW")
         .map(
           (s) =>
-            `<button type="button" class="btn btn-sm btn-outline js-load-real-sample" data-kind="HW" data-url="${s.url}" data-name="${s.suggested_name}" data-script="${s.script_type || "English"}">📄 ${s.label}</button>`
+            `<button type="button" class="btn btn-sm btn-outline js-load-real-sample" data-kind="HW" data-url="${assetUrl(s.url)}" data-name="${s.suggested_name}" data-script="${s.script_type || "English"}">📄 ${s.label}</button>`
         )
         .join("");
     }
@@ -973,7 +1011,7 @@ async function hydrateRealWorldBenchmarks(hwCtrl, sigCtrl) {
         .filter((s) => s.kind === "SIG")
         .map(
           (s) =>
-            `<button type="button" class="btn btn-sm btn-outline js-load-real-sample" data-kind="SIG" data-url="${s.url}" data-name="${s.suggested_name}">✒️ ${s.label}</button>`
+            `<button type="button" class="btn btn-sm btn-outline js-load-real-sample" data-kind="SIG" data-url="${assetUrl(s.url)}" data-name="${s.suggested_name}">✒️ ${s.label}</button>`
         )
         .join("");
     }
@@ -1146,7 +1184,7 @@ document.addEventListener("DOMContentLoaded", () => {
       fd.append("user_category", document.getElementById("hw-category").value);
       fd.append("image", hwSelectedFile);
 
-      const resp = await fetch("/api/analyze/handwriting", { method: "POST", body: fd });
+      const resp = await fetch(apiUrl("/api/analyze/handwriting"), { method: "POST", body: fd });
       const data = await resp.json();
       if (!resp.ok) throw new Error(data.error || "Analysis failed.");
 
@@ -1179,7 +1217,7 @@ document.addEventListener("DOMContentLoaded", () => {
       fd.append("full_name", document.getElementById("sig-name").value.trim());
       fd.append("image", sigSelectedFile);
 
-      const resp = await fetch("/api/analyze/signature", { method: "POST", body: fd });
+      const resp = await fetch(apiUrl("/api/analyze/signature"), { method: "POST", body: fd });
       const data = await resp.json();
       if (!resp.ok) throw new Error(data.error || "Signature analysis failed.");
 
@@ -1237,7 +1275,7 @@ document.addEventListener("DOMContentLoaded", () => {
       message: document.getElementById("exp-message").value.trim(),
     };
     try {
-      const resp = await fetch("/api/inquiries/expert", {
+      const resp = await fetch(apiUrl("/api/inquiries/expert"), {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(payload),
@@ -1266,7 +1304,7 @@ document.addEventListener("DOMContentLoaded", () => {
       msg: document.getElementById("con-msg").value.trim(),
     };
     try {
-      const resp = await fetch("/api/inquiries/contact", {
+      const resp = await fetch(apiUrl("/api/inquiries/contact"), {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(payload),
