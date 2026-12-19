@@ -20,6 +20,8 @@ from pathlib import Path
 
 from starlette.applications import Starlette
 from starlette.datastructures import UploadFile
+from starlette.middleware import Middleware
+from starlette.middleware.cors import CORSMiddleware
 from starlette.requests import Request
 from starlette.responses import JSONResponse, Response
 from starlette.routing import Mount, Route
@@ -326,6 +328,7 @@ RESOURCES_DIR.mkdir(parents=True, exist_ok=True)
 
 app = Starlette(
     lifespan=lifespan,
+    middleware=[Middleware(CORSMiddleware, allow_origins=["*"], allow_methods=["*"], allow_headers=["*"])],
     routes=[
         Route("/api/health", health, methods=["GET"]),
         Route("/api/ml-metrics", ml_metrics, methods=["GET"]),
