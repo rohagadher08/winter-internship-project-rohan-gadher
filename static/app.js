@@ -2,9 +2,54 @@
 
 const _apiParam = new URLSearchParams(window.location.search).get("api");
 if (_apiParam) localStorage.setItem("sl_api_base", _apiParam.replace(/\/+$/, ""));
-const API_BASE = localStorage.getItem("sl_api_base") || "";
+const DEFAULT_CLOUD_API = window.location.hostname.endsWith("github.io")
+  ? "https://shubh-lekhan-starlette.onrender.com"
+  : "";
+const API_BASE = localStorage.getItem("sl_api_base") || DEFAULT_CLOUD_API;
 const apiUrl = (path) => `${API_BASE}${path}`;
 const assetUrl = (path) => (path.startsWith("/") ? `.${path}` : path);
+
+async function fetchJsonSafe(url, fetchOpts = {}, onRetryStatus = null) {
+  const maxAttempts = API_BASE.includes("onrender.com") ? 4 : 1;
+  let lastError = "Server temporarily unavailable. Please try again.";
+  for (let attempt = 1; attempt <= maxAttempts; attempt++) {
+    try {
+      const resp = await fetch(url, fetchOpts);
+      const rawText = await resp.text();
+      let parsed = null;
+      try {
+        parsed = JSON.parse(rawText);
+      } catch (_) {
+        parsed = null;
+      }
+
+      if (parsed !== null) {
+        if (!resp.ok) throw new Error(parsed.error || `Request failed (${resp.status}).`);
+        return parsed;
+      }
+
+      if (attempt < maxAttempts && [502, 503, 504, 429].includes(resp.status)) {
+        if (onRetryStatus) onRetryStatus(`Waking cloud AI engine (${attempt}/${maxAttempts})...`);
+        await new Promise((r) => setTimeout(r, 12000));
+        continue;
+      }
+      throw new Error(
+        resp.status === 404
+          ? "Backend API endpoint not found on this static host."
+          : `Cloud AI server is waking up or returned HTTP ${resp.status}. Please retry in 30 seconds.`
+      );
+    } catch (err) {
+      lastError = err.message || lastError;
+      if (attempt < maxAttempts && (err.name === "TypeError" || lastError.includes("waking"))) {
+        if (onRetryStatus) onRetryStatus(`Connecting to AI backend (${attempt}/${maxAttempts})...`);
+        await new Promise((r) => setTimeout(r, 10000));
+        continue;
+      }
+      throw new Error(lastError);
+    }
+  }
+  throw new Error(lastError);
+}
 
 const STATIC_ML_FALLBACK = {
   models: [
@@ -510,8 +555,13 @@ async function downloadReportPDF(endpoint, payload, buttonEl, statusEl, prefix) 
       body: JSON.stringify(payload),
     });
     if (!resp.ok) {
-      const err = await resp.json().catch(() => ({}));
-      throw new Error(err.error || "Could not generate PDF report.");
+      const rawErr = await resp.text();
+      let msg = `Could not generate PDF report (HTTP ${resp.status}).`;
+      try {
+        const parsed = JSON.parse(rawErr);
+        if (parsed.error) msg = parsed.error;
+      } catch (_) {}
+      throw new Error(msg);
     }
     const blob = await resp.blob();
     const url = URL.createObjectURL(blob);
@@ -957,7 +1007,7 @@ function initScrollAnimationsAndNav() {
   });
 }
 
-async function hydrateRealWorldBenchmarks(hwCtrl, sigCtrl) {
+async function hydrateRealWorldBenchmarks() {
   try {
     let resp = await fetch(apiUrl("/api/real-benchmarks"));
     if (!resp.ok) resp = await fetch("./data/real_world_benchmarks.json");
@@ -992,56 +1042,6 @@ async function hydrateRealWorldBenchmarks(hwCtrl, sigCtrl) {
           </div>
         </div>`;
     }
-
-    const hwBox = document.getElementById("hw-real-samples");
-    const sigBox = document.getElementById("sig-real-samples");
-    const samples = data.curated_samples || [];
-
-    if (hwBox) {
-      hwBox.innerHTML = samples
-        .filter((s) => s.kind === "HW")
-        .map(
-          (s) =>
-            `<button type="button" class="btn btn-sm btn-outline js-load-real-sample" data-kind="HW" data-url="${assetUrl(s.url)}" data-name="${s.suggested_name}" data-script="${s.script_type || "English"}">📄 ${s.label}</button>`
-        )
-        .join("");
-    }
-    if (sigBox) {
-      sigBox.innerHTML = samples
-        .filter((s) => s.kind === "SIG")
-        .map(
-          (s) =>
-            `<button type="button" class="btn btn-sm btn-outline js-load-real-sample" data-kind="SIG" data-url="${assetUrl(s.url)}" data-name="${s.suggested_name}">✒️ ${s.label}</button>`
-        )
-        .join("");
-    }
-
-    document.body.addEventListener("click", async (e) => {
-      const btn = e.target.closest(".js-load-real-sample");
-      if (!btn) return;
-      const orig = btn.textContent;
-      btn.disabled = true;
-      btn.textContent = "Loading real scan...";
-      try {
-        const imgResp = await fetch(btn.dataset.url);
-        const blob = await imgResp.blob();
-        const fileName = btn.dataset.url.split("/").pop() || "real_sample.png";
-        const fileObj = new File([blob], fileName, { type: "image/png" });
-        if (btn.dataset.kind === "HW") {
-          document.getElementById("hw-name").value = btn.dataset.name;
-          if (btn.dataset.script) document.getElementById("hw-script").value = btn.dataset.script;
-          hwCtrl.loadFile(fileObj);
-        } else {
-          document.getElementById("sig-name").value = btn.dataset.name;
-          sigCtrl.loadFile(fileObj);
-        }
-      } catch (err) {
-        console.warn("Could not load real sample:", err);
-      } finally {
-        btn.disabled = false;
-        btn.textContent = orig;
-      }
-    });
   } catch (err) {
     console.warn("Could not load real benchmarks:", err);
   }
@@ -1142,7 +1142,7 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   // Uploaders
-  const hwUploaderCtrl = bindUploader({
+  bindUploader({
     nameId: "hw-name",
     fileId: "hw-file",
     dropzoneId: "hw-dropzone",
@@ -1152,7 +1152,7 @@ document.addEventListener("DOMContentLoaded", () => {
     onValidFile: (f) => { hwSelectedFile = f; },
   });
 
-  const sigUploaderCtrl = bindUploader({
+  bindUploader({
     nameId: "sig-name",
     fileId: "sig-file",
     dropzoneId: "sig-dropzone",
@@ -1162,7 +1162,8 @@ document.addEventListener("DOMContentLoaded", () => {
     onValidFile: (f) => { sigSelectedFile = f; },
   });
 
-  hydrateRealWorldBenchmarks(hwUploaderCtrl, sigUploaderCtrl);
+  if (API_BASE) fetch(apiUrl("/api/health")).catch(() => {});
+  hydrateRealWorldBenchmarks();
 
   // Handwriting form submission
   document.getElementById("hw-form").addEventListener("submit", async (e) => {
@@ -1184,9 +1185,11 @@ document.addEventListener("DOMContentLoaded", () => {
       fd.append("user_category", document.getElementById("hw-category").value);
       fd.append("image", hwSelectedFile);
 
-      const resp = await fetch(apiUrl("/api/analyze/handwriting"), { method: "POST", body: fd });
-      const data = await resp.json();
-      if (!resp.ok) throw new Error(data.error || "Analysis failed.");
+      const data = await fetchJsonSafe(
+        apiUrl("/api/analyze/handwriting"),
+        { method: "POST", body: fd },
+        (statusText) => { btn.textContent = statusText; }
+      );
 
       document.getElementById("hw-result").innerHTML = renderHandwritingReportHTML(data);
     } catch (err) {
@@ -1217,9 +1220,11 @@ document.addEventListener("DOMContentLoaded", () => {
       fd.append("full_name", document.getElementById("sig-name").value.trim());
       fd.append("image", sigSelectedFile);
 
-      const resp = await fetch(apiUrl("/api/analyze/signature"), { method: "POST", body: fd });
-      const data = await resp.json();
-      if (!resp.ok) throw new Error(data.error || "Signature analysis failed.");
+      const data = await fetchJsonSafe(
+        apiUrl("/api/analyze/signature"),
+        { method: "POST", body: fd },
+        (statusText) => { btn.textContent = statusText; }
+      );
 
       document.getElementById("sig-result").innerHTML = renderSignatureReportHTML(data);
     } catch (err) {
@@ -1275,13 +1280,11 @@ document.addEventListener("DOMContentLoaded", () => {
       message: document.getElementById("exp-message").value.trim(),
     };
     try {
-      const resp = await fetch(apiUrl("/api/inquiries/expert"), {
+      const res = await fetchJsonSafe(apiUrl("/api/inquiries/expert"), {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(payload),
       });
-      const res = await resp.json();
-      if (!resp.ok) throw new Error(res.error || "Could not submit consultation request.");
       fb.className = "alert alert-success";
       fb.textContent = `✅ ${res.message} Reference: ${res.ref_id} (${res.sla})`;
       fb.style.display = "block";
@@ -1304,13 +1307,11 @@ document.addEventListener("DOMContentLoaded", () => {
       msg: document.getElementById("con-msg").value.trim(),
     };
     try {
-      const resp = await fetch(apiUrl("/api/inquiries/contact"), {
+      const res = await fetchJsonSafe(apiUrl("/api/inquiries/contact"), {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(payload),
       });
-      const res = await resp.json();
-      if (!resp.ok) throw new Error(res.error || "Submission failed.");
       fb.className = "alert alert-success";
       fb.textContent = `✅ ${res.message} Ref: ${res.ref_id}`;
       fb.style.display = "block";
