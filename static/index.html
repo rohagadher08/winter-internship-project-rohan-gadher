@@ -1,0 +1,999 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Handwriting &amp; Signature Analysis India | Shubh Lekhan</title>
+  <meta name="description" content="Shubh Lekhan (हस्तलेखन विश्लेषण) — India's zero-login, privacy-first AI Handwriting & Signature Analysis platform combining Machine Learning, Deep Learning, Prompt Engineering, NLP & Generative AI." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div id="scroll-progress" aria-hidden="true"></div>
+  <!-- Sticky Navigation Header (EI-01 / FR-01) -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#home" class="brand" aria-label="Shubh Lekhan Home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 19l7-7 3 3-7 7-3-3z"/>
+            <path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/>
+            <path d="M2 2l7.586 7.586"/>
+            <circle cx="11" cy="11" r="2"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-title">Shubh Lekhan</span>
+          <span class="brand-sub">शुभ लेखन • हस्तलेखन विश्लेषण</span>
+        </span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="#home" data-i18n="nav_home">Home</a>
+        <a href="#about" data-i18n="nav_about">About</a>
+        <a href="#guide" data-i18n="nav_guide">Guide</a>
+        <a href="#features" data-i18n="nav_features">Features</a>
+        <a href="#signature" data-i18n="nav_signature">Signature</a>
+        <a href="#expert" data-i18n="nav_expert">Expert</a>
+        <a href="#faq" data-i18n="nav_faq">FAQ</a>
+        <a href="#contact" data-i18n="nav_contact">Contact</a>
+      </nav>
+
+      <div class="header-actions">
+        <button id="lang-toggle" class="icon-btn" type="button" title="Switch English / Hindi">
+          <span id="lang-label">EN / हिं</span>
+        </button>
+        <button id="theme-toggle" class="icon-btn" type="button" aria-label="Toggle Light and Dark Theme" title="Toggle Dark Mode">
+          <span id="theme-icon">🌙</span>
+        </button>
+        <a href="#expert" class="btn btn-primary btn-sm desktop-cta" data-i18n="cta_talk_expert">Talk to Expert</a>
+        <button id="mobile-menu-btn" class="icon-btn mobile-menu-btn" type="button" aria-label="Open Navigation Menu" aria-expanded="false">☰</button>
+      </div>
+    </div>
+    <div id="mobile-drawer" class="mobile-drawer" aria-label="Mobile Navigation">
+      <a href="#home" data-i18n="nav_home">Home</a>
+      <a href="#about" data-i18n="nav_about">About</a>
+      <a href="#guide" data-i18n="nav_guide">Guide</a>
+      <a href="#features" data-i18n="nav_features">Features</a>
+      <a href="#signature" data-i18n="nav_signature">Signature</a>
+      <a href="#expert" data-i18n="nav_expert">Expert</a>
+      <a href="#faq" data-i18n="nav_faq">FAQ</a>
+      <a href="#contact" data-i18n="nav_contact">Contact</a>
+      <a href="#expert" class="btn btn-primary btn-sm" data-i18n="cta_talk_expert">Talk to Expert</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section (#home) -->
+    <section id="home" class="hero">
+      <div class="hero-orb hero-orb-1" aria-hidden="true"></div>
+      <div class="hero-orb hero-orb-2" aria-hidden="true"></div>
+      <div class="container hero-grid">
+        <div>
+          <div class="pill-badge" data-i18n="hero_badge">🇮🇳 India's Zero-Login AI Graphology Platform • 0 MB Stored</div>
+          <h1 data-i18n="hero_title">
+            Decode Your <span class="gradient-text">Handwriting &amp; Signature</span> with India-Specific AI
+          </h1>
+          <p class="hero-sub" data-i18n="hero_sub">
+            Discover 15+ personality traits, CBSE/ICSE exam stress insights, learning styles, and Devanagari <em>shirorekha</em> patterns in 10–20 seconds—100% free, zero registration, and processed strictly in RAM.
+          </p>
+          <div class="hero-ctas">
+            <a href="#analyzer" class="btn btn-primary" data-i18n="hero_cta_hw">Analyse My Handwriting</a>
+            <a href="#signature" class="btn btn-accent" data-i18n="hero_cta_sig">Analyse Signature</a>
+            <button type="button" class="btn btn-outline" id="hero-sample-btn" data-i18n="hero_cta_sample">See a Sample Report</button>
+          </div>
+
+          <!-- Verified SRS Metrics (Page 2) -->
+          <div class="stats-row">
+            <div class="stat-card">
+              <div class="stat-val" data-count-target="10000" data-count-suffix="+">10,000+</div>
+              <div class="stat-lbl" data-i18n="stat_users">Users Helped</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-val" data-count-target="10" data-count-suffix=" Steps">10 Steps</div>
+              <div class="stat-lbl" data-i18n="stat_steps">Guided Analysis</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-val" data-count-target="5000" data-count-suffix="+">5,000+</div>
+              <div class="stat-lbl" data-i18n="stat_reports">AI Reports Generated</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-val" id="hero-ml-acc">89.17%</div>
+              <div class="stat-lbl" data-i18n="stat_ml">ML Test Accuracy</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right-side Hero AI Pipeline Card -->
+        <aside class="hero-preview-card" aria-label="AI Technology Architecture Preview">
+          <div class="pill-badge pill-accent" data-i18n="hero_stack_badge">⚡ 5 Applied AI Intelligence Pillars</div>
+          <h3 style="margin-bottom: 0.45rem;" data-i18n="hero_card_title">Unified Multi-Script Analysis Engine</h3>
+          <div class="hero-calligraphy-box" aria-hidden="true">
+            <svg width="205" height="46" viewBox="0 0 210 46">
+              <path class="calligraphy-path" d="M10 34 C22 8, 34 10, 32 32 C42 20, 56 20, 64 31 C76 18, 92 22, 102 31 C114 22, 134 24, 152 30 C168 34, 184 22, 196 28" stroke="var(--primary)" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+              <path class="calligraphy-path" d="M12 40 L196 37" stroke="var(--accent)" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+            </svg>
+            <span class="small" style="font-weight:800; color:var(--accent);">Live Stroke Scan</span>
+          </div>
+          <p class="small muted" data-i18n="hero_card_desc">
+            Built for Indian English, Hindi (Devanagari), Marathi, Gujarati, Bengali &amp; Tamil samples using five integrated AI disciplines:
+          </p>
+          <div class="pipeline-badge-grid">
+            <span class="topic-chip">1. Machine Learning</span>
+            <span class="topic-chip">2. Deep Learning</span>
+            <span class="topic-chip">3. Prompt Engineering &amp; Vibe Coding</span>
+            <span class="topic-chip">4. Natural Language Processing (NLP)</span>
+            <span class="topic-chip">5. Generative AI (GenAI)</span>
+          </div>
+          <div class="card" style="background: var(--surface-muted); padding: 1rem;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.5rem;">
+              <strong style="font-size:0.9rem;">Sample Instant Telemetry</strong>
+              <span class="pill-badge" style="margin:0; font-size:0.72rem;">Stateless RAM</span>
+            </div>
+            <div class="prob-row">
+              <div class="prob-head"><span>Analytical &amp; Detail-Oriented</span><span>78%</span></div>
+              <div class="prob-track"><div class="prob-fill" style="width:78%"></div></div>
+            </div>
+            <div class="prob-row">
+              <div class="prob-head"><span>Optimistic &amp; Ambitious</span><span>64%</span></div>
+              <div class="prob-track"><div class="prob-fill" style="width:64%"></div></div>
+            </div>
+            <p class="small muted" style="margin-top:0.65rem;">
+              Includes 11 quantitative measurements (mm, deg, %, WPM) + 15+ trait insights + Indian PAN/Aadhaar signature tips.
+            </p>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- AI Handwriting Analysis Module (#analyzer, FR-02) -->
+    <section id="analyzer" class="section section-alt">
+      <div class="container">
+        <div class="section-header">
+          <span class="pill-badge" data-i18n="hw_badge">✍️ AI Handwriting Analyzer (10–20 Seconds)</span>
+          <h2 data-i18n="hw_title">Upload Your Handwriting for Instant 15+ Trait Evaluation</h2>
+          <p data-i18n="hw_sub">Write 3–5 natural sentences with a dark pen on plain unruled white A4 paper. Processed strictly in RAM with 0 MB persisted.</p>
+        </div>
+
+        <div class="flow-steps">
+          <div class="flow-step"><span class="flow-num">1</span><span data-i18n="flow_1">Upload Photo (PNG/JPG/WEBP ≤ 5 MB)</span></div>
+          <div class="flow-step"><span class="flow-num">2</span><span data-i18n="flow_2">DL + ML + NLP + GenAI Analyses</span></div>
+          <div class="flow-step"><span class="flow-num">3</span><span data-i18n="flow_3">Personality, Learning &amp; Career Report</span></div>
+        </div>
+
+        <div class="grid-2">
+          <form id="hw-form" class="card" novalidate>
+            <div class="form-group">
+              <label for="hw-name" data-i18n="lbl_full_name">Your full name *</label>
+              <input id="hw-name" class="input-control" type="text" placeholder="e.g., Rohan Mahesh Gadher" required />
+            </div>
+
+            <div class="grid-2" style="gap: 0.9rem;">
+              <div class="form-group">
+                <label for="hw-script" data-i18n="lbl_script">Writing Script</label>
+                <select id="hw-script" class="input-control">
+                  <option value="English">English</option>
+                  <option value="Hindi (Devanagari)">Hindi (Devanagari / देवनागरी)</option>
+                  <option value="Marathi">Marathi (Balbodh)</option>
+                  <option value="Gujarati">Gujarati (ગુજરાતી)</option>
+                  <option value="Bengali">Bengali (বাংলা)</option>
+                  <option value="Tamil">Tamil (தமிழ்)</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="hw-category" data-i18n="lbl_category">Profile Context</label>
+                <select id="hw-category" class="input-control">
+                  <option value="Student (Class 10/12)">Student (Class 10/12 CBSE/ICSE)</option>
+                  <option value="College Student">College Student</option>
+                  <option value="Working Professional">Working Professional</option>
+                  <option value="Educator / Parent">Educator / Parent</option>
+                  <option value="Entrepreneur">Entrepreneur</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label data-i18n="lbl_hw_upload">Handwriting Photograph (Single file, max 5 MB) *</label>
+              <label class="dropzone" id="hw-dropzone" for="hw-file">
+                <input id="hw-file" type="file" accept="image/png,image/jpeg,image/webp" />
+                <div><strong>Click to choose photo</strong> or drag &amp; drop here</div>
+                <div class="small muted">Allowed: PNG, JPG/JPEG, WEBP • Single file • Hard 5 MB limit</div>
+              </label>
+              <div id="hw-preview" class="preview-box" style="display:none;"></div>
+              <div id="hw-error" class="alert alert-error" style="display:none;"></div>
+            </div>
+
+            <div class="alert alert-info" style="margin-bottom: 0.75rem;">
+              <strong>Capture Checklist:</strong> Plain unruled white paper • Dark blue/black ink • Balanced daylight without flash glare or shadows.
+            </div>
+
+            <div style="margin-bottom: 1rem;">
+              <div class="small" style="font-weight:700; margin-bottom:0.35rem;">Try Real-World Benchmark Samples (IAM &amp; Devanagari):</div>
+              <div id="hw-real-samples" class="pipeline-badge-grid" style="margin:0;"></div>
+            </div>
+
+            <div style="display:flex; flex-wrap:wrap; gap:0.75rem;">
+              <button id="hw-submit" type="submit" class="btn btn-primary" disabled data-i18n="btn_analyze_hw">Analyse My Handwriting</button>
+              <button id="hw-sample-btn" type="button" class="btn btn-outline" data-i18n="hero_cta_sample">See a Sample Report</button>
+            </div>
+          </form>
+
+          <!-- Live Handwriting Report Output -->
+          <div id="hw-result" class="card">
+            <div class="pill-badge pill-accent">Live Report Output</div>
+            <h3 style="margin-bottom:0.5rem;" data-i18n="hw_placeholder_title">Your AI Handwriting Report Will Appear Here</h3>
+            <p class="muted small" style="margin-bottom:1rem;">
+              Enter your full name and attach a handwriting sample to trigger real-time PyTorch Deep Learning stroke extraction, Scikit-Learn Random Forest classification, Prompt Engineering, NLP bilingual mapping, and Generative AI synthesis.
+            </p>
+            <div class="card" style="background:var(--surface-muted); padding:1rem;">
+              <strong class="small">Included in Every Master Report:</strong>
+              <ul style="margin:0.5rem 0 0 1.2rem; font-size:0.86rem; color:var(--text-muted);">
+                <li>Confidence Level (/100) &amp; Fearless / Boldness Assessment</li>
+                <li>Master Graphology Decoder Narrative + 15+ Trait Breakdown</li>
+                <li>Detected Writing Mistakes &amp; Exact Step-by-Step Corrections</li>
+                <li>21-Day Graphotherapy Correction Roadmap + Do's &amp; Don'ts</li>
+                <li>1-Click Multi-Page Master Handwriting PDF Export</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- Instant Handwriting Master PDF Generator -->
+        <form id="hw-pdf-gen-form" class="pdf-generator-bar" style="margin-top:1.5rem;" novalidate>
+          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:0.5rem; margin-bottom:0.75rem;">
+            <div>
+              <strong style="font-size:0.98rem;">📄 Handwriting Analysis Master PDF Generator</strong>
+              <div class="small muted">Generate a structured multi-page Handwriting Master Dossier PDF (Confidence, Fearless Index, Mistakes &amp; 21-Day Correction Plan).</div>
+            </div>
+            <span class="pill-badge" style="margin:0;">Master Dossier PDF</span>
+          </div>
+          <div class="grid-4" style="gap:0.75rem; align-items:end;">
+            <div class="form-group" style="margin-bottom:0;">
+              <label for="hw-pdf-name">Full Name for PDF *</label>
+              <input id="hw-pdf-name" class="input-control" type="text" placeholder="e.g., Aarav Deshmukh" required />
+            </div>
+            <div class="form-group" style="margin-bottom:0;">
+              <label for="hw-pdf-script">Script</label>
+              <select id="hw-pdf-script" class="input-control">
+                <option value="English">English</option>
+                <option value="Hindi (Devanagari)">Hindi (Devanagari)</option>
+                <option value="Marathi">Marathi</option>
+                <option value="Gujarati">Gujarati</option>
+              </select>
+            </div>
+            <div class="form-group" style="margin-bottom:0;">
+              <label for="hw-pdf-archetype">Personality Focus</label>
+              <select id="hw-pdf-archetype" class="input-control">
+                <option value="Analytical & Detail-Oriented">Analytical &amp; Detail-Oriented</option>
+                <option value="Optimistic & Ambitious">Optimistic &amp; Ambitious</option>
+                <option value="Creative & Intuitive">Creative &amp; Intuitive</option>
+                <option value="Extrovert & Expressive">Extrovert &amp; Expressive</option>
+                <option value="Cautious & High-Stress">Cautious &amp; High-Stress</option>
+              </select>
+            </div>
+            <div>
+              <button id="hw-pdf-btn" type="submit" class="btn btn-primary" style="width:100%;">Generate Writing PDF</button>
+            </div>
+          </div>
+          <div id="hw-pdf-status" style="display:none;"></div>
+        </form>
+      </div>
+    </section>
+
+    <!-- About & Indian Perspective Section (#about, FR-01 & FR-05 & FR-08) -->
+    <section id="about" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="pill-badge" data-i18n="about_badge">📚 Understanding Shubh Lekhan</span>
+          <h2 data-i18n="about_title">About Graphology &amp; Our India-Focused Approach</h2>
+          <p data-i18n="about_sub">Bridging traditional Indian observational insight with modern AI, Computer Vision, and reproducible Scikit-Learn verification.</p>
+        </div>
+
+        <div class="tabs-bar" role="tablist" aria-label="About Sections">
+          <button class="tab-btn active" data-tab-group="about" data-tab="about-what" role="tab" aria-selected="true">What Is It?</button>
+          <button class="tab-btn" data-tab-group="about" data-tab="about-how" role="tab" aria-selected="false">How It Works</button>
+          <button class="tab-btn" data-tab-group="about" data-tab="about-india" role="tab" aria-selected="false">Indian Perspective</button>
+          <button class="tab-btn" data-tab-group="about" data-tab="about-compare" role="tab" aria-selected="false">Analysis vs Improvement</button>
+        </div>
+
+        <div id="about-what" class="tab-panel active card" data-tab-group="about">
+          <h3>What Is Handwriting &amp; Signature Analysis (Graphology)?</h3>
+          <p class="muted" style="margin:0.65rem 0 1rem;">
+            Handwriting is "brain writing" on paper—every stroke reflects motor control, focus, emotional pacing, and self-perception. Shubh Lekhan (हस्तलेखन विश्लेषण) makes observational graphology accessible to Indian students, parents, professionals, and educators for free self-awareness.
+          </p>
+          <div class="grid-3">
+            <div class="trait-card">
+              <strong>Zero-Friction Access</strong>
+              <p class="small muted">No login, no subscription wall, works cleanly on mobile browsers (360px+) across India.</p>
+            </div>
+            <div class="trait-card">
+              <strong>Multi-Script Aware</strong>
+              <p class="small muted">Respects Devanagari <em>shirorekha</em> top-bars, regional scripts, and Indian cursive/print blends.</p>
+            </div>
+            <div class="trait-card">
+              <strong>Strict Privacy (0 MB)</strong>
+              <p class="small muted">Images stay strictly in server RAM during analysis and are discarded immediately after inference.</p>
+            </div>
+          </div>
+        </div>
+
+        <div id="about-how" class="tab-panel card" data-tab-group="about">
+          <h3>How the 5-Topic AI Pipeline Works End-to-End</h3>
+          <p class="muted" style="margin:0.65rem 0 1rem;">
+            Every submission passes through a transparent 5-stage engineering architecture combining all core AI disciplines:
+          </p>
+          <div class="grid-5">
+            <div class="trait-card">
+              <strong>1. Deep Learning</strong>
+              <p class="small muted">Adaptive thresholding + PyTorch CNN directional stroke encoders measure slant, curvature &amp; sharpness.</p>
+            </div>
+            <div class="trait-card">
+              <strong>2. Machine Learning</strong>
+              <p class="small muted">Scikit-Learn Random Forest (trained on 1,200 multi-script records) predicts 5 personality probabilities.</p>
+            </div>
+            <div class="trait-card">
+              <strong>3. Prompt Engineering</strong>
+              <p class="small muted">Structured graphology prompts fuse Full Name, geometric metrics &amp; Indian rules cleanly.</p>
+            </div>
+            <div class="trait-card">
+              <strong>4. NLP</strong>
+              <p class="small muted">Bilingual EN/Hindi terminology mapping, Indic script rules &amp; first-letter disambiguation.</p>
+            </div>
+            <div class="trait-card">
+              <strong>5. Generative AI</strong>
+              <p class="small muted">Synthesizes 15+ human-readable traits, learning styles, career paths &amp; Indian signature advice.</p>
+            </div>
+          </div>
+        </div>
+
+        <div id="about-india" class="tab-panel card" data-tab-group="about">
+          <h3>Why an Indian Perspective Matters</h3>
+          <p class="muted" style="margin:0.65rem 0 1rem;">
+            Western graphology tools ignore Indian multilingual schooling and formal banking conventions. Shubh Lekhan embeds 4 dedicated India-specific modules:
+          </p>
+          <div class="grid-2">
+            <div class="trait-card">
+              <strong>1. Indian Student Handwriting (CBSE/ICSE Class 10 &amp; 12)</strong>
+              <p class="small muted">Detects board-exam fatigue (cramped baselines, heavy grip pressure) and recommends calm legibility drills.</p>
+            </div>
+            <div class="trait-card">
+              <strong>2. Hindi &amp; Regional Scripts</strong>
+              <p class="small muted">Devanagari <em>shirorekha</em> (शिरोरेखा) alignment plus Marathi, Gujarati, Bengali &amp; Tamil structural cues.</p>
+            </div>
+            <div class="trait-card">
+              <strong>3. Indian Professional Writing</strong>
+              <p class="small muted">Office notes, offer letter signatures, and PAN/Aadhaar/cheque consistency awareness.</p>
+            </div>
+            <div class="trait-card">
+              <strong>4. Writing Tips for Indians</strong>
+              <p class="small muted">5 daily posture &amp; breathing habits with bilingual English &amp; Hindi practice lines.</p>
+            </div>
+          </div>
+        </div>
+
+        <div id="about-compare" class="tab-panel card" data-tab-group="about">
+          <h3>Handwriting Analysis vs. Handwriting Improvement</h3>
+          <div class="data-table-wrap" style="margin-top:0.75rem;">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Dimension</th>
+                  <th>Observational Analysis (AI + Graphology)</th>
+                  <th>Conscious Improvement (Graphotherapy &amp; Practice)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Goal</strong></td>
+                  <td>Understand current focus, communication style, stress &amp; confidence signals</td>
+                  <td>Build calmer pen pressure, legibility, and intentional daily mindset habits</td>
+                </tr>
+                <tr>
+                  <td><strong>Input</strong></td>
+                  <td>Natural, unforced 3–5 sentences written at normal speed</td>
+                  <td>10–15 minutes of mindful daily writing drills on unruled A4 sheets</td>
+                </tr>
+                <tr>
+                  <td><strong>Timeframe</strong></td>
+                  <td>Instant report in 10–20 seconds (5–15s for signatures)</td>
+                  <td>21–45 days of consistent penmanship practice</td>
+                </tr>
+                <tr>
+                  <td><strong>Outcome</strong></td>
+                  <td>15+ trait diagnostic breakdown &amp; career/learning alignment</td>
+                  <td>Cleaner exam presentation, reduced hand strain &amp; steadier signature</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="disclaimer-banner" data-i18n="disclaimer_text">
+          ⚠️ Educational Notice: All content is for educational purposes. Not a medical, legal, or psychological diagnosis service.
+        </div>
+      </div>
+    </section>
+
+    <!-- 5 Applied AI Topics Interactive Lab (#ai-lab) -->
+    <section id="ai-lab" class="section section-alt">
+      <div class="container">
+        <div class="section-header">
+          <span class="pill-badge pill-accent">🧠 Applied Curriculum Intelligence</span>
+          <h2>5 Core AI Topics Live Inside Shubh Lekhan</h2>
+          <p>Explore how Machine Learning, Deep Learning, Prompt Engineering &amp; Vibe Coding, Natural Language Processing, and Generative AI power every evaluation.</p>
+        </div>
+
+        <div class="tabs-bar" role="tablist">
+          <button class="tab-btn active" data-tab-group="ailab" data-tab="lab-ml">1. Machine Learning</button>
+          <button class="tab-btn" data-tab-group="ailab" data-tab="lab-dl">2. Deep Learning</button>
+          <button class="tab-btn" data-tab-group="ailab" data-tab="lab-prompt">3. Prompt Eng. &amp; Vibe Coding</button>
+          <button class="tab-btn" data-tab-group="ailab" data-tab="lab-nlp">4. Natural Language Processing</button>
+          <button class="tab-btn" data-tab-group="ailab" data-tab="lab-genai">5. Generative AI</button>
+        </div>
+
+        <!-- Tab 1: Machine Learning -->
+        <div id="lab-ml" class="tab-panel active card" data-tab-group="ailab">
+          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; gap:0.75rem; align-items:center; margin-bottom:1rem;">
+            <div>
+              <h3>Supervised ML Verification Pipeline (1,200 Multi-Script Records)</h3>
+              <p class="small muted">Stratified 80/20 split (960 Train / 240 Test) using ColumnTransformer (StandardScaler + OneHotEncoder).</p>
+            </div>
+            <span class="pill-badge" style="margin:0;">Live Scikit-Learn Metrics</span>
+          </div>
+          <div class="grid-2">
+            <div>
+              <h4 style="margin-bottom:0.65rem;">Model Benchmark Comparison</h4>
+              <div class="data-table-wrap">
+                <table class="data-table" id="ml-benchmark-table">
+                  <thead>
+                    <tr><th>Model</th><th>Accuracy</th><th>Macro F1</th><th>Role</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><td colspan="4" class="muted">Loading live model metrics...</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <h4 style="margin:1.2rem 0 0.6rem;">5-Class Target Balance (N = 1,200)</h4>
+              <div id="ml-class-balance"></div>
+            </div>
+            <div>
+              <h4 style="margin-bottom:0.65rem;">Top Predictive Graphology Features (Gini Importance)</h4>
+              <div id="ml-feature-importance"></div>
+            </div>
+          </div>
+          <div id="real-corpus-panel" style="margin-top:1.5rem; padding-top:1.25rem; border-top:1px solid var(--border);"></div>
+        </div>
+
+        <!-- Tab 2: Deep Learning -->
+        <div id="lab-dl" class="tab-panel card" data-tab-group="ailab">
+          <h3>Deep Learning &amp; Computer Vision Stroke Architecture</h3>
+          <p class="muted small" style="margin:0.5rem 0 1rem;">
+            Our PyTorch <code>StrokeVisionEncoder</code> (<code>nn.Module</code>) converts in-memory grayscale handwriting scans into normalized multi-angle directional convolution maps alongside Otsu adaptive thresholding.
+          </p>
+          <div class="grid-3">
+            <div class="trait-card">
+              <strong>4-Orientation Conv2d Kernels</strong>
+              <p class="small muted">Measures horizontal (shirorekha/baseline), vertical stem, +45° forward slant, and -45° backward slant energy tensors.</p>
+            </div>
+            <div class="trait-card">
+              <strong>Adaptive Thresholding &amp; Quality Guard</strong>
+              <p class="small muted">Auto-detects low-light shadows, ruled notebook lines, blur sharpness, and sparse ink before inference.</p>
+            </div>
+            <div class="trait-card">
+              <strong>Phase 3 Academic Scaling</strong>
+              <p class="small muted">Benchmarked for fine-tuned EfficientNet/ResNet models across IAM, Devanagari Personality (3,200 words) &amp; BHSig260.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab 3: Prompt Engineering & Vibe Coding -->
+        <div id="lab-prompt" class="tab-panel card" data-tab-group="ailab">
+          <h3>Prompt Engineering &amp; Responsive Vibe Coding Craft</h3>
+          <p class="muted small" style="margin:0.5rem 0 1rem;">
+            Prompt templates inject exact numeric measurements, Indic script context, and non-clinical ethical guardrails so outputs stay grounded and verifiable. Click any script below to preview the live engineered prompt:
+          </p>
+          <div class="tabs-bar" style="margin-bottom:0.75rem;">
+            <button type="button" class="btn btn-sm btn-outline prompt-preview-btn" data-script="English">English Prompt</button>
+            <button type="button" class="btn btn-sm btn-outline prompt-preview-btn" data-script="Hindi (Devanagari)">Hindi Devanagari Prompt</button>
+            <button type="button" class="btn btn-sm btn-outline prompt-preview-btn" data-script="Signature">Signature Disambiguation Prompt</button>
+          </div>
+          <pre id="prompt-preview-code" class="code-trace"></pre>
+        </div>
+
+        <!-- Tab 4: NLP -->
+        <div id="lab-nlp" class="tab-panel card" data-tab-group="ailab">
+          <h3>Natural Language Processing (NLP) &amp; Bilingual Script Intelligence</h3>
+          <p class="muted small" style="margin:0.5rem 0 1rem;">
+            Powers instant English ↔ Hindi (हिं) UI localization, Devanagari <em>shirorekha</em> morphological rules, regional Indic script profiling, and name-initial signature disambiguation.
+          </p>
+          <div class="grid-3">
+            <div class="trait-card">
+              <strong>Devanagari &amp; Marathi Shirorekha</strong>
+              <p class="small muted">Evaluates top-bar continuity (शिरोरेखा), matra spacing, and Balbodh loop steadiness.</p>
+            </div>
+            <div class="trait-card">
+              <strong>Gujarati, Bengali &amp; Tamil Rules</strong>
+              <p class="small muted">Adapts for Gujarati's unbarred curves, Bengali's matra joins, and Tamil's circular cadence.</p>
+            </div>
+            <div class="trait-card">
+              <strong>First-Letter Disambiguation</strong>
+              <p class="small muted">Cross-references <code>Your full name</code> with signature strokes to distinguish ambiguous capitals (e.g., R vs P).</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab 5: Generative AI -->
+        <div id="lab-genai" class="tab-panel card" data-tab-group="ailab">
+          <h3>Generative AI (GenAI) Report Synthesis</h3>
+          <p class="muted small" style="margin:0.5rem 0 1rem;">
+            Fuses structured ML predictions, DL vision measurements, and NLP rules into personalized, empathetic 15+ trait handwriting reports and Indian legal/career guidance in 5–20 seconds.
+          </p>
+          <div class="grid-2">
+            <div class="trait-card">
+              <strong>Zero-Hallucination Grounding</strong>
+              <p class="small muted">Every narrative claim ties directly to extracted millimeter, degree, and percentage measurements.</p>
+            </div>
+            <div class="trait-card">
+              <strong>Dual-Mode Hybrid Synthesis</strong>
+              <p class="small muted">Runs deterministically offline out-of-the-box with zero API friction, and supports optional external LLM key enrichment.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10-Step Guide (#guide, FR-04) -->
+    <section id="guide" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="pill-badge" data-i18n="guide_badge">🧭 10-Step Bilingual Walkthrough</span>
+          <h2 data-i18n="guide_title">The Complete 10-Step Handwriting Guide</h2>
+          <p data-i18n="guide_sub">Learn how graphologists and Shubh Lekhan AI read each trait from letter size to final interpretation.</p>
+        </div>
+        <div id="guide-grid" class="grid-2"></div>
+      </div>
+    </section>
+
+    <!-- 10 Key Features Grid (#features, FR-04) -->
+    <section id="features" class="section section-alt">
+      <div class="container">
+        <div class="section-header">
+          <span class="pill-badge pill-accent" data-i18n="features_badge">🔍 Visual Stroke Indicators</span>
+          <h2 data-i18n="features_title">10 Key Graphology Features Decoded</h2>
+          <p data-i18n="features_sub">Including Shape &amp; Curves (आकार और वक्र), Zones, Slant, Baseline, Pressure, and T-Bars.</p>
+        </div>
+        <div id="features-grid" class="grid-5"></div>
+      </div>
+    </section>
+
+    <!-- Indian Perspective 4 Dedicated Modules (FR-05) -->
+    <section id="indian-modules" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="pill-badge">🇮🇳 Designed for India</span>
+          <h2>Indian Context &amp; Regional Script Modules</h2>
+          <p>Tailored insights for CBSE/ICSE students, Devanagari &amp; regional writers, Indian professionals, and daily writing habits.</p>
+        </div>
+        <div class="tabs-bar" role="tablist">
+          <button class="tab-btn active" data-tab-group="india" data-tab="ind-student">1. Indian Student Handwriting</button>
+          <button class="tab-btn" data-tab-group="india" data-tab="ind-scripts">2. Hindi &amp; Regional Scripts</button>
+          <button class="tab-btn" data-tab-group="india" data-tab="ind-pro">3. Indian Professional Writing</button>
+          <button class="tab-btn" data-tab-group="india" data-tab="ind-tips">4. Writing Tips for Indians</button>
+        </div>
+
+        <div id="ind-student" class="tab-panel active card" data-tab-group="india">
+          <h3>CBSE / ICSE Class 10 &amp; 12 Student Handwriting Module</h3>
+          <p class="muted" style="margin:0.5rem 0 1rem;">Helps students and parents identify board-exam stress early and discover natural learning strengths.</p>
+          <div class="grid-3">
+            <div class="trait-card"><strong>Exam Stress Signals</strong><p class="small muted">Descending lines, extra-heavy ink pressure, and tight word crowding often indicate mental fatigue during mock exams.</p></div>
+            <div class="trait-card"><strong>Learning Style Mapping</strong><p class="small muted">Matches loop fullness, spacing &amp; size to Visual, Reading-Writing, Kinesthetic, or Auditory study habits.</p></div>
+            <div class="trait-card"><strong>Answer-Sheet Clarity</strong><p class="small muted">Maintaining 8 mm line spacing and balanced margins boosts evaluator readability in board exams.</p></div>
+          </div>
+        </div>
+
+        <div id="ind-scripts" class="tab-panel card" data-tab-group="india">
+          <h3>Hindi (Devanagari) &amp; Regional Indic Scripts</h3>
+          <div class="grid-5" style="margin-top:0.85rem;">
+            <div class="trait-card"><strong>Hindi (Devanagari)</strong><p class="small muted">Continuous <em>shirorekha</em> (शिरोरेखा) reflects disciplined focus and structured thought.</p></div>
+            <div class="trait-card"><strong>Marathi (Balbodh)</strong><p class="small muted">Balanced rounded stems and clear matra heights show steady cultural grounding.</p></div>
+            <div class="trait-card"><strong>Gujarati</strong><p class="small muted">Written without a shirorekha; fluid open curves reflect commercial adaptability &amp; warmth.</p></div>
+            <div class="trait-card"><strong>Bengali</strong><p class="small muted">Expressive matra top-bars paired with angular vowel strokes indicate artistic sensitivity.</p></div>
+            <div class="trait-card"><strong>Tamil</strong><p class="small muted">Symmetrical circular loops reflect rhythmic patience and methodical attention.</p></div>
+          </div>
+        </div>
+
+        <div id="ind-pro" class="tab-panel card" data-tab-group="india">
+          <h3>Indian Professional, Banking &amp; HR Writing Context</h3>
+          <div class="grid-3" style="margin-top:0.85rem;">
+            <div class="trait-card"><strong>Offer Letters &amp; Resumes</strong><p class="small muted">Clear, open baselines and steady slant communicate reliability during executive notes and cover letters.</p></div>
+            <div class="trait-card"><strong>PAN, Aadhaar &amp; Cheques</strong><p class="small muted">Keep specimen signatures uniform across KYC forms to avoid cheque/mandate mismatch holds.</p></div>
+            <div class="trait-card"><strong>Corporate Workshops</strong><p class="small muted">Teams use observational handwriting awareness for communication &amp; stress-wellness workshops—never sole hiring gates.</p></div>
+          </div>
+        </div>
+
+        <div id="ind-tips" class="tab-panel card" data-tab-group="india">
+          <h3>5 Daily Penmanship Habits &amp; Bilingual Practice Lines</h3>
+          <div class="grid-2" style="margin-top:0.85rem;">
+            <div class="trait-card">
+              <strong>5 Daily Habits for Calmer Focus</strong>
+              <ol style="margin:0.5rem 0 0 1.2rem; font-size:0.88rem; color:var(--text-muted);">
+                <li>Use a comfortable gel or ballpoint pen without white-knuckle grip tension.</li>
+                <li>Leave a steady 10–14% left margin on unruled A4 sheets.</li>
+                <li>Keep baselines level or gently rising (+1° to +3°) to reinforce optimism.</li>
+                <li>Cross 't' bars firmly above mid-stem and place 'i' dots neatly above stems.</li>
+                <li>Draw smooth uninterrupted <em>shirorekha</em> top-bars in Hindi/Marathi practice.</li>
+              </ol>
+            </div>
+            <div class="trait-card">
+              <strong>Bilingual Practice Sentences</strong>
+              <p class="small muted" style="margin-top:0.5rem;"><em>English:</em> "Steady strokes, calm breathing, and clear spacing turn daily writing into mental clarity."</p>
+              <p class="small muted" style="margin-top:0.65rem;"><em>हिन्दी (Devanagari):</em> "नियमित, स्पष्ट और संतुलित लेखन मन की एकाग्रता तथा आत्मविश्वास को बढ़ाता है।"</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- AI Signature Analyzer & 6-Tab Signature Decoder (#signature, FR-03) -->
+    <section id="signature" class="section section-alt">
+      <div class="container">
+        <div class="section-header">
+          <span class="pill-badge" data-i18n="sig_badge">✒️ AI Signature Analyzer &amp; Decoder (5–15s)</span>
+          <h2 data-i18n="sig_title">Decode Your Public Persona &amp; Signature Style</h2>
+          <p data-i18n="sig_sub">Upload a dark-pen signature on plain white paper with your full name for first-letter disambiguation (e.g., R vs P).</p>
+        </div>
+
+        <div class="grid-2" style="margin-bottom: 2.25rem;">
+          <form id="sig-form" class="card" novalidate>
+            <div class="form-group">
+              <label for="sig-name" data-i18n="lbl_full_name">Your full name *</label>
+              <input id="sig-name" class="input-control" type="text" placeholder="Required for initial disambiguation (e.g., R vs P)" required />
+            </div>
+            <div class="form-group">
+              <label>Signature Photograph (Single PNG/JPG/WEBP ≤ 5 MB) *</label>
+              <label class="dropzone" id="sig-dropzone" for="sig-file">
+                <input id="sig-file" type="file" accept="image/png,image/jpeg,image/webp" />
+                <div><strong>Click to upload signature photo</strong> or drag &amp; drop</div>
+                <div class="small muted">Dark pen on plain white paper • Max 5 MB • Processed in RAM</div>
+              </label>
+              <div id="sig-preview" class="preview-box" style="display:none;"></div>
+              <div id="sig-error" class="alert alert-error" style="display:none;"></div>
+            </div>
+            <div style="margin-bottom: 1rem;">
+              <div class="small" style="font-weight:700; margin-bottom:0.35rem;">Try Real Offline Signatures (CEDAR &amp; BHSig260):</div>
+              <div id="sig-real-samples" class="pipeline-badge-grid" style="margin:0;"></div>
+            </div>
+            <div style="display:flex; flex-wrap:wrap; gap:0.75rem;">
+              <button id="sig-submit" type="submit" class="btn btn-accent" disabled data-i18n="btn_analyze_sig">Analyse My Signature</button>
+              <button id="sig-sample-btn" type="button" class="btn btn-outline">Sample Signature Report</button>
+            </div>
+          </form>
+
+          <div id="sig-result" class="card">
+            <div class="pill-badge pill-accent">Signature AI Output</div>
+            <h3 style="margin-bottom:0.5rem;">Your Signature Report Will Appear Here</h3>
+            <p class="small muted">
+              We evaluate underline stability, protective encirclement, artistic flourishes, legibility, terminal dots, first-letter dominance, and Indian banking/PAN readiness.
+            </p>
+          </div>
+        </div>
+
+        <!-- 6 Interactive Signature Decoder Tabs -->
+        <div class="card" style="margin-bottom: 1.5rem;">
+          <h3 style="margin-bottom: 0.75rem;">Interactive 6-Style Signature Decoder</h3>
+          <div id="sig-decoder-tabs" class="tabs-bar" role="tablist"></div>
+          <div id="sig-decoder-panel"></div>
+
+          <!-- Instant Custom Signature Analysis PDF Generator -->
+          <form id="sig-pdf-gen-form" class="pdf-generator-bar" novalidate>
+            <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:0.5rem; margin-bottom:0.75rem;">
+              <div>
+                <strong style="font-size:0.98rem;">📄 Signature Analysis PDF Generator</strong>
+                <div class="small muted">Generate an instant personalized Signature Analysis PDF for any name &amp; style (0 MB stored).</div>
+              </div>
+              <span class="pill-badge" style="margin:0;">Instant PDF Export</span>
+            </div>
+            <div class="grid-3" style="gap:0.75rem; align-items:end;">
+              <div class="form-group" style="margin-bottom:0;">
+                <label for="sig-pdf-name">Full Name for PDF *</label>
+                <input id="sig-pdf-name" class="input-control" type="text" placeholder="e.g., Rohan Mahesh Gadher" required />
+              </div>
+              <div class="form-group" style="margin-bottom:0;">
+                <label for="sig-pdf-style">Signature Style</label>
+                <select id="sig-pdf-style" class="input-control">
+                  <option value="Underlined">Underlined</option>
+                  <option value="Encircled">Encircled</option>
+                  <option value="Simple & Clear">Simple &amp; Clear</option>
+                  <option value="Ornate / Artistic">Ornate / Artistic</option>
+                  <option value="Illegible">Illegible</option>
+                  <option value="With a Dot">With a Dot</option>
+                </select>
+              </div>
+              <div>
+                <button id="sig-pdf-btn" type="submit" class="btn btn-primary" style="width:100%;">Generate Signature PDF</button>
+              </div>
+            </div>
+            <div id="sig-pdf-status" style="display:none;"></div>
+          </form>
+        </div>
+
+        <!-- 3 Indian Signature Context Cards -->
+        <div class="grid-3">
+          <div class="card">
+            <span class="pill-badge">🪪 Legal Weight in India</span>
+            <h4>PAN, Aadhaar, Cheques &amp; Property</h4>
+            <p class="small muted" style="margin-top:0.4rem;">
+              In India, banking KYC and property registries rely on repeatable specimen strokes. Keep your first initial crisp and avoid unpredictable scribbles that trigger cheque bounce/mismatch checks.
+            </p>
+          </div>
+          <div class="card">
+            <span class="pill-badge pill-accent">💼 First Impression</span>
+            <h4>Offer Letters &amp; Client Contracts</h4>
+            <p class="small muted" style="margin-top:0.4rem;">
+              A confident, readable signature with a gentle underline or clean baseline leaves a strong impression of reliability, clarity, and accountability.
+            </p>
+          </div>
+          <div class="card">
+            <span class="pill-badge">🪞 Mirror of Your Mind</span>
+            <h4>Public Persona vs. Private Self</h4>
+            <p class="small muted" style="margin-top:0.4rem;">
+              Your body handwriting reflects your true inner temperament, while your signature reveals how you wish the outside world to perceive you.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Certified Expert Consultation Desk (#expert, FR-06) -->
+    <section id="expert" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="pill-badge" data-i18n="exp_badge">🎓 Certified Graphologist Desk</span>
+          <h2 data-i18n="exp_title">Talk to a Certified Handwriting &amp; Signature Expert</h2>
+          <p data-i18n="exp_sub">10+ Years Experience • Pan-India Consultations • Mon–Sat 9 AM–7 PM IST • Guaranteed 24-Hr SLA</p>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:1rem; flex-wrap:wrap;">
+              <div>
+                <h3>Certified Graphology &amp; Career Desk</h3>
+                <p class="small muted">10+ Years Experience • English &amp; Hindi Bilingual Sessions • Online, Phone, WhatsApp &amp; In-Person</p>
+              </div>
+              <span class="pill-badge" style="margin:0;">24-Hr SLA</span>
+            </div>
+
+            <h4 style="margin: 1.25rem 0 0.6rem;">5 Specialized Consultation Services</h4>
+            <div class="pipeline-badge-grid">
+              <span class="topic-chip">Student Analysis</span>
+              <span class="topic-chip">Career Guidance</span>
+              <span class="topic-chip">Signature Analysis</span>
+              <span class="topic-chip">Hindi/English Script Analysis</span>
+              <span class="topic-chip">Corporate Workshops</span>
+            </div>
+
+            <h4 style="margin: 1.1rem 0 0.6rem;">Direct Communication Channels</h4>
+            <div style="display:flex; flex-wrap:wrap; gap:0.65rem; margin-bottom:1rem;">
+              <a href="tel:+917621068606" class="btn btn-primary btn-sm">📞 Call +91 76210 68606</a>
+              <a href="https://wa.me/917621068606" target="_blank" rel="noopener" class="btn btn-accent btn-sm">💬 WhatsApp Expert</a>
+              <a href="mailto:shubhlekhan.help@gmail.com" class="btn btn-outline btn-sm">✉️ shubhlekhan.help@gmail.com</a>
+            </div>
+            <div class="alert alert-info">
+              Zero-Spam Policy: Your contact details are used solely to schedule your requested guidance session.
+            </div>
+          </div>
+
+          <!-- 8-Field Expert Query Form -->
+          <form id="expert-form" class="card" novalidate>
+            <h3 style="margin-bottom:0.85rem;">Request Expert Consultation</h3>
+            <div class="grid-2" style="gap:0.85rem;">
+              <div class="form-group">
+                <label for="exp-name">Full Name *</label>
+                <input id="exp-name" class="input-control" type="text" required placeholder="Your full name" />
+              </div>
+              <div class="form-group">
+                <label for="exp-phone">Phone / WhatsApp *</label>
+                <input id="exp-phone" class="input-control" type="tel" required placeholder="+91 98XXXXXXXX" />
+              </div>
+            </div>
+            <div class="grid-2" style="gap:0.85rem;">
+              <div class="form-group">
+                <label for="exp-email">Email Address *</label>
+                <input id="exp-email" class="input-control" type="email" required placeholder="you@example.com" />
+              </div>
+              <div class="form-group">
+                <label for="exp-city">City *</label>
+                <input id="exp-city" class="input-control" type="text" required placeholder="e.g., Ahmedabad, Mumbai" />
+              </div>
+            </div>
+            <div class="grid-2" style="gap:0.85rem;">
+              <div class="form-group">
+                <label for="exp-purpose">Consultation Purpose</label>
+                <select id="exp-purpose" class="input-control">
+                  <option value="Student Analysis">Student Analysis</option>
+                  <option value="Career Guidance">Career Guidance</option>
+                  <option value="Signature Analysis">Signature Analysis</option>
+                  <option value="Hindi/English Script Analysis">Hindi/English Script Analysis</option>
+                  <option value="Corporate Workshops">Corporate Workshops</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="exp-time">Preferred Time Slot (IST)</label>
+                <select id="exp-time" class="input-control">
+                  <option value="Morning (9 AM - 12 PM IST)">Morning (9 AM - 12 PM IST)</option>
+                  <option value="Afternoon (12 PM - 3 PM IST)">Afternoon (12 PM - 3 PM IST)</option>
+                  <option value="Evening (3 PM - 7 PM IST)">Evening (3 PM - 7 PM IST)</option>
+                  <option value="Flexible / Any Slot">Flexible / Any Slot</option>
+                </select>
+              </div>
+            </div>
+            <div class="grid-2" style="gap:0.85rem;">
+              <div class="form-group">
+                <label for="exp-lang">Language Preference</label>
+                <select id="exp-lang" class="input-control">
+                  <option value="English">English</option>
+                  <option value="Hindi">Hindi (हिन्दी)</option>
+                  <option value="Both">Both (EN &amp; Hindi)</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="exp-mode">Session Mode</label>
+                <select id="exp-mode" class="input-control">
+                  <option value="Online">Online Video</option>
+                  <option value="Phone">Phone Call</option>
+                  <option value="WhatsApp">WhatsApp</option>
+                  <option value="In-Person">In-Person</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="exp-message">Your Message / Context</label>
+              <textarea id="exp-message" class="input-control" rows="2" placeholder="Briefly describe your student, career, signature, or workshop query..."></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary">Submit Expert Query</button>
+            <div id="expert-feedback" style="display:none;"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- Offline PDFs, 12-Item FAQ & Pan-India Testimonials (#faq, FR-07) -->
+    <section id="faq" class="section section-alt">
+      <div class="container">
+        <!-- Offline PDF Downloads -->
+        <div class="grid-2" style="margin-bottom: 3.5rem;">
+          <div class="card">
+            <span class="pill-badge">📄 Offline Study Booklet</span>
+            <h3>Complete Analysis Guide (PDF)</h3>
+            <p class="small muted" style="margin:0.5rem 0 1rem;">
+              Download the complete 10-step bilingual graphology handbook, Indian script notes, and signature reference table for offline revision.
+            </p>
+            <a href="/resources/Guide.pdf" download="Shubh_Lekhan_Complete_Analysis_Guide.pdf" class="btn btn-primary btn-sm">Download Guide.pdf</a>
+          </div>
+          <div class="card">
+            <span class="pill-badge pill-accent">📘 Quick Answers Booklet</span>
+            <h3>Official FAQ Booklet (PDF)</h3>
+            <p class="small muted" style="margin:0.5rem 0 1rem;">
+              Contains all 12 verified questions covering accuracy, Devanagari support, CBSE/ICSE benefits, HR usage, and zero-storage privacy.
+            </p>
+            <a href="/resources/FAQ.pdf" download="Shubh_Lekhan_FAQ_Booklet.pdf" class="btn btn-accent btn-sm">Download FAQ.pdf</a>
+          </div>
+        </div>
+
+        <!-- 12-Item FAQ Accordion -->
+        <div class="section-header">
+          <span class="pill-badge" data-i18n="faq_badge">❓ Frequently Asked Questions</span>
+          <h2 data-i18n="faq_title">12 Essential Answers About Shubh Lekhan</h2>
+          <p>Accuracy, Hindi/Devanagari support, CBSE/ICSE student benefits, HR guidelines, pricing, and 0 MB data privacy.</p>
+        </div>
+        <div id="faq-list" style="max-width:880px; margin:0 auto 4rem;"></div>
+
+        <!-- 6 Pan-India Testimonials -->
+        <div class="section-header">
+          <span class="pill-badge pill-accent">🌟 Pan-India Community Feedback</span>
+          <h2>Trusted by Students, Parents &amp; Professionals Across India</h2>
+        </div>
+        <div id="testimonials-grid" class="grid-3"></div>
+      </div>
+    </section>
+
+    <!-- Contact Section (#contact, FR-06) -->
+    <section id="contact" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="pill-badge" data-i18n="contact_badge">📬 Contact Support Desk</span>
+          <h2 data-i18n="contact_title">Quick Inquiry &amp; Support</h2>
+          <p data-i18n="contact_sub">Questions, school workshops, or technical feedback? Reach us anytime with a 24-hr support SLA.</p>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <h3>Shubh Lekhan Support Details</h3>
+            <p class="small muted" style="margin:0.5rem 0 1.25rem;">
+              Developed by <strong>Gadher Rohan Mahesh</strong> (Silver Oak University — SOCET, B.Tech IT Sem 6) during the CSRBOX (BharatCares) – IBM SkillsBuild Winter Internship under mentor <strong>Nikunj Sidpara</strong>.
+            </p>
+            <div class="trait-card" style="margin-bottom:0.75rem;">
+              <strong>Direct Phone &amp; WhatsApp</strong>
+              <p class="small muted"><a href="tel:+917621068606">+91 76210 68606</a> • Mon–Sat, 9 AM–7 PM IST</p>
+            </div>
+            <div class="trait-card" style="margin-bottom:0.75rem;">
+              <strong>Support Email</strong>
+              <p class="small muted"><a href="mailto:shubhlekhan.help@gmail.com">shubhlekhan.help@gmail.com</a></p>
+            </div>
+            <div class="trait-card">
+              <strong>Privacy &amp; Data Policy</strong>
+              <p class="small muted">0 MB uploaded photo persistence • Zero login cookies • Zero spam guarantee.</p>
+            </div>
+          </div>
+
+          <!-- 4-Field Quick Inquiry Form -->
+          <form id="contact-form" class="card" novalidate>
+            <h3 style="margin-bottom:0.85rem;">Send a Quick Inquiry</h3>
+            <div class="form-group">
+              <label for="con-name">Your Name *</label>
+              <input id="con-name" class="input-control" type="text" required placeholder="Full name" />
+            </div>
+            <div class="grid-2" style="gap:0.85rem;">
+              <div class="form-group">
+                <label for="con-email">Email Address *</label>
+                <input id="con-email" class="input-control" type="email" required placeholder="name@example.com" />
+              </div>
+              <div class="form-group">
+                <label for="con-phone">10-Digit Mobile Number *</label>
+                <input id="con-phone" class="input-control" type="tel" maxlength="10" required placeholder="7621068606" />
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="con-msg">Message *</label>
+              <textarea id="con-msg" class="input-control" rows="3" required placeholder="How can we help you?"></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary">Send Quick Inquiry</button>
+            <div id="contact-feedback" style="display:none;"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer (FR-08) -->
+  <footer class="site-footer">
+    <div class="container">
+      <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:1rem;">
+        <div>
+          <strong>Shubh Lekhan (हस्तलेखन विश्लेषण)</strong>
+          <p class="small muted">AI Handwriting &amp; Signature Analysis Platform • India-Focused • Zero Login</p>
+        </div>
+        <div style="display:flex; gap:0.75rem; flex-wrap:wrap;">
+          <button type="button" class="btn btn-outline btn-sm" id="open-privacy-btn">Privacy Policy</button>
+          <button type="button" class="btn btn-outline btn-sm" id="open-disclaimer-btn">Disclaimer</button>
+          <a href="/resources/Guide.pdf" class="btn btn-outline btn-sm" target="_blank">Guide PDF</a>
+          <a href="/resources/FAQ.pdf" class="btn btn-outline btn-sm" target="_blank">FAQ PDF</a>
+        </div>
+      </div>
+
+      <div class="disclaimer-banner" data-i18n="disclaimer_text">
+        ⚠️ All content is for educational purposes. Not a medical, legal, or psychological diagnosis service.
+      </div>
+
+      <p class="small muted" style="text-align:center;">
+        © 2026 Shubh Lekhan • Gadher Rohan Mahesh (2401031000025), Silver Oak University • CSRBOX – IBM SkillsBuild Winter Internship
+      </p>
+    </div>
+  </footer>
+
+  <!-- Reusable Modal for Sample Reports, Privacy Policy & Disclaimer -->
+  <div id="modal-backdrop" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3 id="modal-title">Report Preview</h3>
+        <button id="modal-close" type="button" class="icon-btn" aria-label="Close modal">✕</button>
+      </div>
+      <div id="modal-body"></div>
+    </div>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>
