@@ -183,9 +183,13 @@ def test_ui_includes_animations_and_signature_pdf_generator():
         assert "scroll-progress" in html
         assert "hw-pdf-gen-form" in html
         assert "sig-pdf-gen-form" in html
-        assert "hw-real-samples" in html
-        assert "sig-real-samples" in html
+        assert "hw-real-samples" not in html
+        assert "sig-real-samples" not in html
         assert "calligraphy-path" in html
+
+        js = client.get("/app.js").text
+        assert "shubh-lekhan-starlette.onrender.com" in js
+        assert "fetchJsonSafe" in js
 
 
 def test_real_world_datasets_and_samples():
