@@ -198,34 +198,18 @@ def main() -> None:
         ]
     )
 
-    # TAB 1: AI Handwriting Analyzer + Real-World Samples + Master PDF Generator
+    # TAB 1: AI Handwriting Analyzer + Master PDF Generator
     with tabs[0]:
         col_in, col_out = st.columns([1, 1.35], gap="large")
         with col_in:
-            st.subheader("Upload or Load Real-World Handwriting")
-            hw_samples = [s for s in benchmarks.get("curated_samples", []) if s.get("kind") == "HW"]
-            if hw_samples:
-                st.caption("1-Click Real IAM / Devanagari Samples:")
-                scols = st.columns(min(2, len(hw_samples)))
-                for idx, sample in enumerate(hw_samples):
-                    if scols[idx % len(scols)].button(sample["label"], key=f"py_hw_samp_{idx}", use_container_width=True):
-                        sample_path = ROOT / "static" / sample["url"].lstrip("/")
-                        if sample_path.exists():
-                            st.session_state["py_hw_bytes"] = sample_path.read_bytes()
-                            st.session_state["py_hw_label"] = sample["label"]
-                            st.session_state["py_hw_name_default"] = sample["suggested_name"]
-                            st.session_state["py_hw_script_default"] = sample.get("script_type", "English")
-
+            st.subheader("Upload Handwriting Sample")
             full_name = st.text_input(
                 "Your full name *",
-                value=st.session_state.get("py_hw_name_default", ""),
                 placeholder="e.g., Gadher Rohan Mahesh",
                 key="py_hw_name",
             )
             script_opts = ["English", "Hindi (Devanagari)", "Marathi", "Gujarati", "Bengali", "Tamil"]
-            def_script = st.session_state.get("py_hw_script_default", "English")
-            script_idx = script_opts.index(def_script) if def_script in script_opts else 0
-            script_type = st.selectbox("Script Type", script_opts, index=script_idx)
+            script_type = st.selectbox("Script Type", script_opts, index=0)
             user_cat = st.selectbox(
                 "Profile Category",
                 ["Student (Class 10/12)", "College Student", "Working Professional", "Educator / Parent", "Entrepreneur"],
@@ -233,9 +217,9 @@ def main() -> None:
             model_choice = st.selectbox("Scikit-Learn Classifier", ["Random Forest", "Logistic Regression", "Gradient Boosting"])
             uploaded = st.file_uploader("Upload PNG / JPG / WEBP (≤ 5 MB)", type=["png", "jpg", "jpeg", "webp"], key="py_hw_upload")
 
-            active_hw_bytes = uploaded.getvalue() if uploaded is not None else st.session_state.get("py_hw_bytes")
+            active_hw_bytes = uploaded.getvalue() if uploaded is not None else None
             if active_hw_bytes is not None:
-                st.image(active_hw_bytes, caption=uploaded.name if uploaded else st.session_state.get("py_hw_label", "Loaded Sample"), use_container_width=True)
+                st.image(active_hw_bytes, caption=uploaded.name, use_container_width=True)
 
             run_btn = st.button(
                 "Analyse My Handwriting",
@@ -316,35 +300,22 @@ def main() -> None:
                 with st.expander("11 Geometric Features, PyTorch DL Metrics & AI Prompt Trace"):
                     st.json({"geometric": hw_rep["geometric_features"], "pytorch_dl": hw_rep["dl_metrics"], "trace": hw_rep["ai_pipeline_trace"]})
             else:
-                st.info("Upload a handwriting photo or click any Real IAM / Devanagari sample on the left and press **Analyse My Handwriting**.")
+                st.info("Upload a handwriting photo on the left and press **Analyse My Handwriting**.")
 
     # TAB 2: AI Signature Analyzer + 6-Tab Signature Decoder + Signature PDF Generator
     with tabs[1]:
         c_sig_in, c_sig_out = st.columns([1, 1.35], gap="large")
         with c_sig_in:
-            st.subheader("Upload or Load Real CEDAR / BHSig260 Signature")
-            sig_samples = [s for s in benchmarks.get("curated_samples", []) if s.get("kind") == "SIG"]
-            if sig_samples:
-                st.caption("1-Click Real Offline Signatures:")
-                scols = st.columns(2)
-                for idx, sample in enumerate(sig_samples):
-                    if scols[idx % 2].button(sample["label"], key=f"py_sig_samp_{idx}", use_container_width=True):
-                        sample_path = ROOT / "static" / sample["url"].lstrip("/")
-                        if sample_path.exists():
-                            st.session_state["py_sig_bytes"] = sample_path.read_bytes()
-                            st.session_state["py_sig_label"] = sample["label"]
-                            st.session_state["py_sig_name_default"] = sample["suggested_name"]
-
+            st.subheader("Upload Signature Sample")
             sig_name = st.text_input(
                 "Your full name (for first-letter disambiguation) *",
-                value=st.session_state.get("py_sig_name_default", ""),
                 placeholder="Required (e.g., R vs P)",
                 key="py_sig_name",
             )
             sig_file = st.file_uploader("Upload Signature Photo (PNG/JPG/WEBP ≤ 5 MB)", type=["png", "jpg", "jpeg", "webp"], key="py_sig_upload")
-            active_sig_bytes = sig_file.getvalue() if sig_file is not None else st.session_state.get("py_sig_bytes")
+            active_sig_bytes = sig_file.getvalue() if sig_file is not None else None
             if active_sig_bytes is not None:
-                st.image(active_sig_bytes, caption=sig_file.name if sig_file else st.session_state.get("py_sig_label", "Loaded Signature"), use_container_width=True)
+                st.image(active_sig_bytes, caption=sig_file.name, use_container_width=True)
 
             sig_btn = st.button(
                 "Analyse My Signature",
@@ -382,7 +353,7 @@ def main() -> None:
                 with st.expander("Indian Legal, Banking & Quantitative Signature Metrics"):
                     st.json({"indian_context": sig_rep["indian_context"], "metrics": sig_rep["signature_metrics"], "pytorch_dl": sig_rep["dl_metrics"]})
             else:
-                st.info("Upload a signature or click a Real Signature sample on the left and press **Analyse My Signature**.")
+                st.info("Upload a signature photo on the left and press **Analyse My Signature**.")
 
         st.divider()
         st.subheader("Interactive 6-Style Signature Decoder & Quick PDF Generator")
