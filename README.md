@@ -2,6 +2,11 @@
 
 An India-focused, zero-login, privacy-first AI Handwriting & Signature Analysis platform and 100% Python Streamlit application aligned with the **Shubh Lekhan Software Requirements Specification (SRS v2.2)** and built by **Gadher Rohan Mahesh** (Silver Oak University — SOCET, CSRBOX Winter Internship).
 
+## Live Links
+- **All-Python Streamlit App:** https://rohagadher08-winter-internship-project-rohan-gadher-app-jqsfy7.streamlit.app/
+- **GitHub Pages UI:** https://rohagadher08.github.io/winter-internship-project-rohan-gadher/
+- **GitHub Repository:** https://github.com/rohagadher08/winter-internship-project-rohan-gadher
+
 ## Applied AI & Curriculum Topics
 All five core curriculum topics are implemented end-to-end:
 1. **Machine Learning (ML)**: Scikit-Learn `ColumnTransformer` (`StandardScaler` + `OneHotEncoder`) benchmarking **Random Forest** (`n_estimators=200, max_depth=12`), **Logistic Regression**, and **Gradient Boosting** on an 80/20 stratified split of 1,200 multi-script handwriting records.
